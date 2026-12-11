@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="robots" content="noindex">
+  <title>Е.А.Станислав</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      background: #fff;
+      color: #000;
+      font-family: system-ui, sans-serif;
+    }
+    main {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 24px;
+      text-align: center;
+    }
+    h1 { margin: 0; font-size: clamp(24px, 6vw, 36px); }
+    p { margin: 12px 0 24px; font-size: 22px; }
+    button {
+      min-height: 48px;
+      padding: 10px 20px;
+      border: 1px solid #000;
+      border-radius: 8px;
+      background: #fff;
+      color: #000;
+      font: inherit;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Е.А.Станислав</h1>
+    <p id="number">+7 999 636-05-28</p>
+    <button type="button" aria-live="polite">Копировать номер</button>
+  </main>
+  <script>
+    const button = document.querySelector('button');
+    const number = document.querySelector('#number');
+    let resetTimer;
+
+    button.addEventListener('click', async () => {
+      clearTimeout(resetTimer);
+
+      try {
+        await navigator.clipboard.writeText(number.textContent);
+        button.textContent = 'Номер скопирован';
+      } catch {
+        button.textContent = 'Повторить копирование';
+      }
+
+      resetTimer = setTimeout(() => {
+        button.textContent = 'Копировать номер';
+      }, 2000);
+    });
+  </script>
+</body>
+</html>
