@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MissMaki</title>
+  <style>
+    body {
+      margin: 0;
+      background: #fff;
+      color: #000;
+      font: 1rem system-ui, sans-serif;
+    }
+    main {
+      box-sizing: border-box;
+      display: grid;
+      justify-items: center;
+      gap: 1rem;
+      padding: clamp(24px, 8vh, 64px) 16px 24px;
+      text-align: center;
+    }
+    img { width: min(52vw, 180px); height: auto; }
+    a {
+      color: #0645cc;
+      font-size: clamp(1.75rem, 8vw, 3rem);
+      font-weight: 700;
+      text-underline-offset: .12em;
+    }
+    p { margin: 0; }
+    button {
+      min-height: 48px;
+      padding: 8px 18px;
+      border: 1px solid #000;
+      border-radius: 8px;
+      background: #fff;
+      color: #000;
+      font: inherit;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="./missmaki-logo-small.webp" width="360" height="341" alt="MissMaki">
+    <a id="website" href="https://missmaki.ru">missmaki.ru</a>
+    <p>missmaki.ru</p>
+    <button type="button" id="copy">Скопировать сайт</button>
+    <p role="status" id="status"></p>
+  </main>
+  <script>
+    const website = document.querySelector('#website');
+    const status = document.querySelector('#status');
+    document.querySelector('#copy').addEventListener('click', async () => {
+      status.textContent = '';
+      try {
+        await navigator.clipboard.writeText(website.getAttribute('href'));
+        status.textContent = 'Адрес скопирован';
+      } catch {
+        status.textContent = 'Не удалось скопировать адрес';
+      }
+    });
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {
+        // The card remains usable online if offline storage is unavailable.
+      });
+    }
+  </script>
+</body>
+</html>
